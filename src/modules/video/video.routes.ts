@@ -13,7 +13,7 @@ export const videoRouter = new Router()
  *      tags:
  *          - video
  *      summary: Get all videos
- *      oparetionId: getAllVideos
+ *      operationId: getAllVideos
  *      produces:
  *          - application/json
  *      parameters: []
@@ -31,7 +31,7 @@ videoRouter.get(`/`, wrapAsync(videoController.getAllVideos))
  *      tags:
  *          - video
  *      summary: Get all videos by original name
- *      oparetionId: getAllVideosByOriginalName
+ *      operationId: getAllVideosByOriginalName
  *      produces:
  *          - application/json
  *      parameters:
@@ -60,31 +60,23 @@ videoRouter.get(
  *     description:
  *     operationId: createVideo
  *     consumes:
- *     - application/json
+ *     - multipart/form-data
  *     produces:
  *     - application/json
  *     parameters:
  *     - name: operationType
- *       in: query
- *       description:
+ *       in: formData
  *       required: true
- *       type: array
- *       items:
- *         type: string
- *         enum:
- *         - READ_ALL
- *         - READ_USER
- *         - READ_ADMIN
- *         default: "READ_ALL"
- *       collectionFormat: "multi"
- *     - name: "file"
+ *       type: string
+ *       enum: [READ_ALL, READ_USER, READ_ADMIN]
+ *     - name: video
  *       in: "formData"
  *       description: "file to upload"
  *       required: true
  *       type: "file"
  *     responses:
  *       200:
- *         description: Succes
+ *         description: Success
  */
 videoRouter.post(
 	`/`,
@@ -99,7 +91,7 @@ videoRouter.post(
  *      tags:
  *          - video
  *      summary: Removes video by file name and all its permissions
- *      oparetionId: deleteVideo
+ *      operationId: deleteVideo
  *      produces:
  *          - application/json
  *      parameters:
